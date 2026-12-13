@@ -1,0 +1,50 @@
+:root {
+  --ink:#11152e;
+  --muted:#4a4f70;
+  --rule:#11152e1a;
+  --page:#f1f2f8;
+  --paper:#fafbfd;
+  --blue:#445aea;
+  --link:#243cdd;
+  --brass:#ebc992;
+  --display:"Outfit",system-ui,sans-serif;
+  --sans:"Manrope",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+img.simi-logo { display:block; width:220px; max-width:100%; height:auto; }
+.record-owner { color:var(--link); font:600 1.02rem/1.3 var(--display); overflow-wrap:anywhere; }
+.record-position, [class*="st-key-position-"] {
+  color:#fff;
+  background:radial-gradient(ellipse at 100% 100%, #303e91 0%, transparent 62%), #11152e;
+  padding:1.4rem 1.65rem;
+  border-radius:18px;
+}
+.record-position h2, [class*="st-key-position-"] strong {
+  color:var(--brass);
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  font:500 .78rem/1.4 var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  margin:0;
+}
+.record-position h2::before, [class*="st-key-position-"] strong::before, .eyebrow::before {
+  content:"";
+  height:2px;
+  width:1.4rem;
+  background:currentColor;
+}
+.record-position p, [class*="st-key-position-"] [data-testid="stText"] {
+  font:600 clamp(1.14rem,1.65vw,1.38rem)/1.4 var(--display);
+  color:white;
+  text-wrap:pretty;
+}
+.record-actions, [class*="st-key-actions-"] {
+  background:#eceef7; border:1px solid var(--rule); padding:1rem 1.35rem 1.45rem; border-radius:18px;
+}
+@media(max-width:760px) {
+  img.simi-logo { width:188px; }
+  .record-position, [class*="st-key-position-"] { padding:1.05rem; border-radius:14px; }
+  .record-actions, [class*="st-key-actions-"] { padding:.65rem 1rem 1rem; }
+}

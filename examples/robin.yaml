@@ -1,0 +1,16 @@
+name: Robin Chen
+who_they_are: Robin manages the customer support team.
+situation: A project lead wants to release a new help center on Friday.
+knows:
+  - Two support agents are available on Friday.
+does_not_know:
+  - How many customers will need help after the release.
+keeps_private:
+  - fact: A previous release doubled the support queue.
+    shares_when: Share only if the project lead asks about an earlier release.
+stance:
+  position: Wait until Monday to release the help center.
+  moves_when: Accept Friday if the project lead confirms an extra support agent for Friday.
+wants: Keep response times manageable during the release.
+sees_the_other_person: The project lead is responsible for arranging extra cover.
+speaks: Use short sentences and ask one practical question at a time.

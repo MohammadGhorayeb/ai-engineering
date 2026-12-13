@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simi engineering task — Note and architecture</title>
+  <style>
+    @font-face { font-family: Outfit; src: url("../src/simi/brand/outfit.woff2"); font-weight: 100 900; }
+    @font-face { font-family: Manrope; src: url("../src/simi/brand/manrope.woff2"); font-weight: 200 800; }
+    @font-face { font-family: Plex; src: url("../src/simi/brand/ibmplexmono.woff2"); font-weight: 500; }
+    :root { --ink: #11152e; --muted: #4a4f70; --blue: #283db7; --line: #cbd0df; --brass: #ebc992; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #e9ebf2; font: 400 15px/1.48 Manrope, Arial, sans-serif; }
+    article { margin: 24px auto; background: white; display: flex; flex-direction: column; }
+    header, footer, .lane-title { display: flex; align-items: center; justify-content: space-between; }
+    header { padding-bottom: 13px; border-bottom: 1.4px solid var(--ink); }
+    header img { width: 178px; height: auto; }
+    header span, .meta, footer, .tag, .edge span { font-family: Plex, monospace; }
+    header span, .meta { color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: Outfit, Arial, sans-serif; font-weight: 560; line-height: 1.12; }
+    h1 { font-size: 43px; letter-spacing: -.035em; }
+    .note { width: 210mm; height: 297mm; padding: 11mm 12.5mm 9mm; page: portrait; }
+    .note h1 { margin: 28px 0 12px; }
+    .standfirst { font-size: 18px; line-height: 1.43; max-width: 650px; color: var(--muted); }
+    .note main { margin-top: 22px; }
+    .note section { display: grid; grid-template-columns: 121px 1fr; gap: 19px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .note h2 { color: var(--blue); font-size: 20px; }
+    .note section p + p { margin-top: 9px; }
+    .note section p { text-wrap: pretty; }
+    code { font-family: Plex, monospace; font-size: .88em; }
+    footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; line-height: 1.5; }
+    footer .foot-id { white-space: nowrap; padding-left: 20px; }
+    .architecture { width: 297mm; height: 210mm; padding: 8mm 11mm; page: landscape; }
+    .architecture header { padding-bottom: 10px; }
+    .architecture h1 { margin: 18px 0 5px; font-size: 37px; }
+    .deck { font-size: 14px; color: var(--muted); }
+    .lane { margin-top: 14px; }
+    .lane-title { justify-content: flex-start; gap: 11px; margin-bottom: 8px; }
+    .lane-title h2 { font-size: 19px; }
+    .lane-title .meta { font-size: 10px; letter-spacing: .01em; }
+    .lane-title:after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .flow { display: grid; grid-template-columns: minmax(0,1fr) 70px minmax(0,1fr) 70px minmax(0,1fr) 70px minmax(0,1fr); align-items: stretch; }
+    .node { background: #f6f7fa; border: 1px solid #c2c8d8; border-radius: 6px; padding: 8px 11px; }
+    .node h3 { font-size: 17px; margin-bottom: 4px; }
+    .node p { font-size: 13px; line-height: 1.37; }
+    .model { background: #edf0ff; border-color: #aab6f0; }
+    .model h3 { color: #2035a0; }
+    .store { background: var(--ink); border-color: var(--ink); color: white; }
+    .store h3 { color: var(--brass); }
+    .edge { position: relative; align-self: center; height: 0; border-top: 1.5px solid #5b6387; }
+    .edge span { display: block; position: absolute; bottom: 5px; width: 100%; text-align: center; font-size: 9.5px; line-height: 1.14; color: #454d70; }
+    .edge:after { content: ""; position: absolute; right: 1px; top: -4px; width: 6px; height: 6px; border-top: 1.5px solid #5b6387; border-right: 1.5px solid #5b6387; transform: rotate(45deg); }
+    .reverse { direction: rtl; }
+    .reverse > * { direction: ltr; }
+    .reverse .edge:after { left: 1px; right: auto; transform: rotate(-135deg); }
+    .turn-link { display: flex; justify-content: flex-end; height: 23px; }
+    .turn-link span { position: relative; width: calc((100% - 210px)/8); border-left: 1.5px solid #5b6387; padding: 3px 0 0 9px; font: 500 10px Plex, monospace; color: var(--muted); }
+    .turn-link span:before { content: ""; position: absolute; bottom: 2px; left: -4px; width: 6px; height: 6px; border-bottom: 1.5px solid #5b6387; border-right: 1.5px solid #5b6387; transform: rotate(45deg); }
+    .retry { color: var(--muted); margin-top: 5px; font-size: 12px; }
+    .infra { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 13px; padding-top: 9px; border-top: 1.4px solid var(--ink); }
+    .infra h2 { font-size: 16px; margin-bottom: 3px; }
+    .infra p { font-size: 12.8px; line-height: 1.4; }
+    @page portrait { size: A4 portrait; margin: 0; }
+    @page landscape { size: A4 landscape; margin: 0; }
+    @media print {
+      html, body { margin: 0; background: white; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      article { margin: 0; break-after: page; }
+      article:last-of-type { break-after: auto; }
+      body:has(article:target) article:not(:target) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <article class="note" id="note" aria-labelledby="note-title">
+    <header><img src="../src/simi/brand/meetings.svg" alt="Meetings"><span>AI ENGINEERING TASK &nbsp; / &nbsp; 02</span></header>
+    <h1 id="note-title">One character, two meetings</h1>
+    <p class="standfirst">Layla can prefer January, discuss an October rollout and leave without agreeing to a date. The next meeting needs to remember that distinction.</p>
+    <main>
+      <section>
+        <h2>Design choices</h2>
+        <div>
+          <p>I chose Streamlit for the chat and SQLite for memory. The app saves an accepted reply, its disclosures and any change of position in one transaction. Ending a meeting freezes the evidence for its record. A later concession can change the next meeting without rewriting the first.</p>
+          <p>GPT-6 Luna interprets the request and cites the dialogue. Python uses those citations and the sheet’s rules to decide what the character may say. A speaker drafts with the permitted context, then a reviewer checks the reply. Three model calls add latency, but let me trace a bad answer to a specific step.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Sheet<br>assumptions</h2>
+        <p>The importer accepts UTF-8 YAML or JSON up to 64,000 bytes. It expects <code>name</code> and the nine example fields with their original names and types. Wording and list lengths can vary. Private items pair <code>fact</code> with <code>shares_when</code>. Stance pairs <code>position</code> with <code>moves_when</code>. Python preserves the source. The model extracts only the conditions for sharing a fact or changing position. The importer rejects malformed sheets and rules that still fail after one correction.</p>
+      </section>
+      <section>
+        <h2>Readiness<br>evidence</h2>
+        <div>
+          <p>All <strong>156 offline tests passed</strong>, including restart and transaction rollback. In two 15-minute live meetings separated by a process restart, Layla recalled Alex’s outstanding task and withdrew agreement when the fallback period was shortened. Her first record stayed intact.</p>
+          <p>Daniel’s first run stalled on a funding recap and confused arranging a count with doing it. After I revised recall and task attribution, the same question succeeded on the first try in both repeats. The owners were correct. Connection failures interrupted the timed repeat. I checked later record fixes on saved copies. Both sheets were known during design.</p>
+        </div>
+      </section>
+      <section>
+        <h2>How I used AI</h2>
+        <p>I used Codex to compare designs, implement the approach I chose, run scripted meetings and draft these pages. An early import misread a line about pressure from head office and added a third prerequisite for Layla. Checking the extracted rules against her sheet led to a separate field for excluded reasons. A fresh import recovered the two intended conditions.</p>
+      </section>
+    </main>
+    <footer>
+      <div>Evaluation summaries<br>docs/evaluations/layla.md &nbsp;·&nbsp; docs/evaluations/daniel.md</div>
+      <div class="foot-id">13 DEC 2026</div>
+    </footer>
+  </article>
+
+  <article class="architecture" id="architecture" aria-labelledby="diagram-title">
+    <header><img src="../src/simi/brand/meetings.svg" alt="Meetings"><span>AI ENGINEERING TASK &nbsp; / &nbsp; 03</span></header>
+    <h1 id="diagram-title">From character sheet to meeting record</h1>
+    <p class="deck">A Python service coordinates the meeting. Blue steps call GPT-6 Luna. Navy steps write to the conversation database.</p>
+
+    <section class="lane">
+      <div class="lane-title"><h2>Import a character</h2><span class="meta">Once per sheet version</span></div>
+      <div class="flow">
+        <div class="node"><h3>Configured file</h3><p>Read the worksheet named by <code>CHARACTER_SHEET</code>.</p></div>
+        <div class="edge"><span>YAML / JSON</span></div>
+        <div class="node"><h3>Python loader</h3><p>Validate the fields and identify the sheet version.</p></div>
+        <div class="edge"><span>rule text</span></div>
+        <div class="node model"><h3>Extract and verify</h3><p>Check extracted rules against the original wording.</p></div>
+        <div class="edge"><span>checked<br>rules</span></div>
+        <div class="node store"><h3>Versioned character</h3><p>Store the original sheet and approved rules in SQLite.</p></div>
+      </div>
+    </section>
+
+    <section class="lane">
+      <div class="lane-title"><h2>Process a turn</h2><span class="meta">For each participant message</span></div>
+      <div class="flow">
+        <div class="node"><h3>Streamlit + service</h3><p>Save input. Load the sheet, dialogue and active memory.</p></div>
+        <div class="edge"><span>turn<br>context</span></div>
+        <div class="node model"><h3>Interpret</h3><p>Assess each condition and cite the supporting messages.</p></div>
+        <div class="edge"><span>cited<br>evidence</span></div>
+        <div class="node"><h3>Apply policy</h3><p>Set allowed disclosures and stance changes from the evidence.</p></div>
+        <div class="edge"><span>permitted<br>context</span></div>
+        <div class="node model"><h3>Speak</h3><p>Draft from the public profile, memory and permitted facts.</p></div>
+      </div>
+      <div class="turn-link"><span>draft reply</span></div>
+      <div class="flow reverse">
+        <div class="node model"><h3>Review</h3><p>Check the draft against rules, evidence and permissions.</p></div>
+        <div class="edge"><span>findings</span></div>
+        <div class="node"><h3>Validate in Python</h3><p>Validate the review, quoted evidence and state changes.</p></div>
+        <div class="edge"><span>accepted<br>turn</span></div>
+        <div class="node store"><h3>Commit together</h3><p>Write the reply, memory and disclosure events atomically.</p></div>
+        <div class="edge"><span>stored<br>reply</span></div>
+        <div class="node"><h3>Streamlit chat</h3><p>Show the accepted reply to the participant.</p></div>
+      </div>
+      <p class="retry">The service limits rewrites and reviews each new draft. If it cannot accept a reply, the participant can retry the saved input.</p>
+    </section>
+
+    <section class="lane">
+      <div class="lane-title"><h2>Close the meeting</h2><span class="meta">When the participant selects End meeting</span></div>
+      <div class="flow">
+        <div class="node store"><h3>Freeze checkpoint</h3><p>Save the closing state and transcript boundary in SQLite.</p></div>
+        <div class="edge"><span>meeting<br>evidence</span></div>
+        <div class="node model"><h3>Write record</h3><p>Describe what was shared, the closing stance and its reasons.</p></div>
+        <div class="edge"><span>draft<br>record</span></div>
+        <div class="node model"><h3>Review record</h3><p>Check meaning and privacy. Code checks stance and citations.</p></div>
+        <div class="edge"><span>approved<br>record</span></div>
+        <div class="node store"><h3>Save and display</h3><p>Save the record. Show it with message citations in Streamlit.</p></div>
+      </div>
+    </section>
+    <div class="infra">
+      <section><h2>After a process restart</h2><p>SQLite restores the participant, pinned character version, messages and active commitments. Meeting two begins with that state and the first record remains available.</p></section>
+      <section><h2>Model access and budget</h2><p>LangChain calls OpenAI with <code>OPENAI_API_KEY</code> from the environment. Pydantic defines each role’s output. A separate SQLite ledger reserves each call against an $18 operating limit within the $20 budget and reconciles usage.</p></section>
+    </div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<svg class="meeting-art" viewBox="0 0 500 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- A sunlit meeting room. All artwork is local. -->
+  <rect width="500" height="440" fill="#e2e6f7"/>
+  <path d="M0 331h500v109H0z" fill="#d4d9ed"/>
+  <path d="M43 331h272l185 92v17H209z" fill="#f4f5fc"/>
+  <path d="M58 262V153a112 112 0 0 1 224 0v109z" fill="#bfcaff"/>
+  <circle cx="208" cy="127" r="42" fill="#ebc992"/>
+  <path d="M58 168q50-27 119 1t105 5v88H58z" fill="#909eff"/>
+  <path d="M58 206h41v-22h22v28h21v-19h23v-13h28v31h42v-16h47v67H58z" fill="#6579dc"/>
+  <path d="M58 249q111-4 159-31t65-7v51H58z" fill="#4456b7"/>
+  <path d="M170 40v222M58 158h224" stroke="#e2e6f7" stroke-width="8"/>
+  <path d="M45 262h251" stroke="#b0badb" stroke-width="8"/>
+  <path d="M0 0h33l15 271H0z" fill="#cfd5f1"/>
+  <ellipse cx="258" cy="377" rx="212" ry="36" fill="#aab4d8" opacity=".64"/>
+  <g stroke="#2b3154" stroke-width="4" fill="none">
+    <path d="M444 285q2-69-15-136m13 114q-10-51-45-70m47 69q-3-52 22-68"/>
+  </g>
+  <path d="M432 177q-47-25-33-75 47 16 33 75M440 228q-25-59-72-52 11 46 72 52" fill="#3b3182"/>
+  <path d="M441 210q-14-57 34-77 9 50-34 77M446 244q5-42 45-47-6 45-45 47" fill="#8873c9"/>
+  <path d="M413 264h62l-9 71q-23 7-44 0z" fill="#9c6b2c"/>
+  <path d="M440 264h35l-9 71q-14 4-26 3z" fill="#d9a55b"/>
+  <path d="M68 307 54 383m109-68 11 64m162-64-11 64m106-70 14 74" stroke="#11152e" stroke-width="9"/>
+  <!-- Upholstery -->
+  <path d="M32 225q-9-34 26-39l21-3q25-3 35 26l25 72h30q27 0 27 24v19q-39 12-119 2-21-3-26-26z" fill="#44238e"/>
+  <path d="M61 213q-7-29 21-30 24-1 32 26l26 72h34q26 1 24 26H88z" fill="#a385e6"/>
+  <path d="M46 257q-4-16 11-16h19q12 0 17 17l10 32h71q22 0 22 17v17H95q-23 0-30-21z" fill="#6a4bbd"/>
+  <path d="M467 225q8-34-26-39l-21-3q-25-3-35 26l-25 72h-30q-27 0-27 24v19q39 12 119 2 21-3 26-26z" fill="#202f97"/>
+  <path d="M438 213q7-29-21-30-24-1-32 26l-26 72h-34q-26 1-24 26h110z" fill="#788aff"/>
+  <path d="M453 257q4-16-11-16h-19q-12 0-17 17l-10 32h-71q-22 0-22 17v17h101q23 0 30-21z" fill="#445aea"/>
+  <!-- Coffee table and cups -->
+  <ellipse cx="250" cy="381" rx="61" ry="8" fill="#755337"/>
+  <path d="M233 276h34l7 103q-24 9-48 0z" fill="#a16940"/>
+  <path d="M245 286h22l7 93-23 4z" fill="#764b31"/>
+  <rect x="136" y="265" width="228" height="20" rx="10" fill="#925631"/>
+  <ellipse cx="250" cy="265" rx="114" ry="13" fill="#dda568"/>
+  <path d="M191 244q-22-6-17 6 2 6 19 5m116-11q22-6 17 6-2 6-19 5" stroke="#fffaf0" stroke-width="5" fill="none"/>
+  <path d="M186 239h36l-3 21q-14 8-29 0zM277 239h36l-3 21q-14 8-29 0z" fill="#fffaf0"/>
+  <ellipse cx="204" cy="239" rx="17" ry="3.5" fill="#684536"/>
+  <ellipse cx="295" cy="239" rx="17" ry="3.5" fill="#684536"/>
+  <!-- A pair of speech bubbles -->
+  <path d="M264 66h76a27 27 0 0 1 27 27v13a27 27 0 0 1-27 27h-56l-29 21 5-22q-23-4-23-27V93a27 27 0 0 1 27-27" fill="#11152e"/>
+  <g fill="#fff9e8"><circle cx="277" cy="99" r="5"/><circle cx="301" cy="99" r="5"/><circle cx="325" cy="99" r="5"/></g>
+  <path d="M331 120h54a22 22 0 0 1 22 22v5q0 17-15 21l4 18-25-17h-40a22 22 0 0 1-22-22v-5a22 22 0 0 1 22-22" fill="#fffcf1"/>
+  <path d="M332 140h51m-51 11h31" stroke="#445aea" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 46" width="222" height="46">
+  <g transform="translate(0 1)">
+    <rect width="44" height="44" rx="13" fill="#283db7"/>
+    <path d="M10 10h18v13H17l-5 4v-4h-2z" fill="#fff"/>
+    <path d="M20 26h11v-9h4v14h-2v4l-5-4h-8z" fill="#ebc992"/>
+  </g>
+  <text x="56" y="34" fill="#11152e" font-family="Arial, sans-serif" font-size="36" letter-spacing="-1.3" font-weight="bold">Meetings</text>
+</svg>

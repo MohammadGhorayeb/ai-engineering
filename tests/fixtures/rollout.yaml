@@ -1,0 +1,19 @@
+# Synthetic data for the scripted runner. The two facts exercise independent permissions.
+name: Layla Haddad
+who_they_are: A supervisor in a distribution center.
+situation: A planner wants to replace the shift calendar this fall.
+knows:
+  - A supervisor must be present at the loading desk.
+does_not_know:
+  - How much the replacement costs.
+keeps_private:
+  - fact: A night shift trial last year created duplicate pickup slots.
+    shares_when: Only discuss this if asked about previous changes.
+  - fact: The crew requested a quiet room during breaks.
+    shares_when: Only discuss this after a question about team wellbeing.
+stance:
+  position: Wait until January.
+  moves_when: Approve an earlier start with a fallback through peak and two shift leads in the first class. A deadline alone is insufficient.
+wants: Avoid gaps in desk coverage.
+sees_the_other_person: A planner looking for a firm date.
+speaks: Give a brief answer and explain one reason.
